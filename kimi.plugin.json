@@ -1,0 +1,29 @@
+{
+  "$schema": "https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json",
+  "name": "kimi-code-github-plugin",
+  "version": "1.0.0",
+  "description": "GitHub official remote MCP server: repositories, issues, pull requests, Actions, code security and more.",
+  "keywords": [
+    "github",
+    "mcp",
+    "git",
+    "issues",
+    "pull-requests",
+    "actions"
+  ],
+  "homepage": "https://github.com/CoolingRabbit/kimi-code-github-plugin",
+  "license": "MIT",
+  "interface": {
+    "displayName": "GitHub",
+    "shortDescription": "GitHub official remote MCP server (repos, issues, PRs, Actions)",
+    "longDescription": "Connects Kimi Code to GitHub through GitHub's official remote MCP server hosted at api.githubcopilot.com. Requires a GITHUB_TOKEN environment variable (fine-grained PAT or classic token, repo scope) on the machine running Kimi Code. The token value is never stored in the plugin. Covers repository browsing, issue and PR automation, Actions CI/CD, code security alerts, and more."
+  },
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "bearerTokenEnvVar": "GITHUB_TOKEN",
+      "startupTimeoutMs": 30000,
+      "toolTimeoutMs": 120000
+    }
+  }
+}
